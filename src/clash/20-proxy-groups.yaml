@@ -53,10 +53,61 @@ proxy-groups:
   interval: 300
   timeout: 5000
   lazy: false
-- name: 🤖 AI
+- name: 🧠 Claude
   type: select
   proxies:
   - land-jp
+  - 🇯🇵 日本自动
+  - 🧭 节点选择
+  - 🇺🇸 美国自动
+  - 🇸🇬 新加坡自动
+  - 🇹🇼 台湾自动
+  - 🇭🇰 香港自动
+  - 🇰🇷 韩国自动
+  - 🇬🇧 英国自动
+  - 🇪🇺 欧洲自动
+  - 🇨🇦 加拿大自动
+  - 🇦🇺 澳洲自动
+  - ♻️ 自动低延迟
+  - 🛟 故障切换
+  - 🚀 代理
+  - DIRECT
+- name: ⌨️ CPA
+  type: select
+  proxies:
+  - 🇯🇵 日本自动
+  - 🧭 节点选择
+  - 🇺🇸 美国自动
+  - 🇸🇬 新加坡自动
+  - 🇹🇼 台湾自动
+  - 🇭🇰 香港自动
+  - 🇰🇷 韩国自动
+  - 🇬🇧 英国自动
+  - 🇪🇺 欧洲自动
+  - 🇨🇦 加拿大自动
+  - 🇦🇺 澳洲自动
+  - ♻️ 自动低延迟
+  - 🛟 故障切换
+  - 🚀 代理
+  - DIRECT
+- name: ⛓️ DDDD
+  type: select
+  proxies:
+  - 🇯🇵 日本自动
+  - 🧭 节点选择
+  - 🇺🇸 美国自动
+  - 🇸🇬 新加坡自动
+  - 🇹🇼 台湾自动
+  - 🇭🇰 香港自动
+  - 🇰🇷 韩国自动
+  - 🇬🇧 英国自动
+  - 🇪🇺 欧洲自动
+  - 🇨🇦 加拿大自动
+  - 🇦🇺 澳洲自动
+  - ♻️ 自动低延迟
+  - 🛟 故障切换
+  - 🚀 代理
+  - DIRECT
 - name: 🐕 Hound
   type: select
   proxies:
@@ -75,6 +126,10 @@ proxy-groups:
   - 🛟 故障切换
   - 🚀 代理
   - DIRECT
+- name: 🤖 AI
+  type: select
+  proxies:
+  - land-jp
 - name: ✈️ Telegram
   type: select
   proxies:

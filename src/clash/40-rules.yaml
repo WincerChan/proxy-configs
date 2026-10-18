@@ -2,6 +2,17 @@ rules:
 - RULE-SET,reject_domain,REJECT
 - RULE-SET,private_domain,DIRECT
 - RULE-SET,private_ip,DIRECT,no-resolve
+- RULE-SET,claude_domain,🧠 Claude
+- DOMAIN-SUFFIX,anthropic.com,🧠 Claude
+- DOMAIN-SUFFIX,claude.ai,🧠 Claude
+- DOMAIN-SUFFIX,clau.de,🧠 Claude
+- DOMAIN-SUFFIX,claude.com,🧠 Claude
+- DOMAIN-SUFFIX,claude.dev,🧠 Claude
+- DOMAIN-SUFFIX,claudeusercontent.com,🧠 Claude
+- DOMAIN-SUFFIX,claudemcpclient.com,🧠 Claude
+- DOMAIN-SUFFIX,claudemcpcontent.com,🧠 Claude
+- DOMAIN,cpa.itswincer.net,⌨️ CPA
+- DOMAIN,ddddpool.uk,⛓️ DDDD
 - DOMAIN,hound-jp.itswincer.net,🐕 Hound
 - DOMAIN,hound-robin-jp.itswincer.net,🐕 Hound
 - DOMAIN,arc-jp.hound.itswincer.net,🐕 Hound
@@ -10,13 +21,6 @@ rules:
 - DOMAIN-SUFFIX,openai.com,🤖 AI
 - DOMAIN-SUFFIX,oaistatic.com,🤖 AI
 - DOMAIN-SUFFIX,oaiusercontent.com,🤖 AI
-- DOMAIN-SUFFIX,anthropic.com,🤖 AI
-- DOMAIN-SUFFIX,claude.ai,🤖 AI
-- DOMAIN-SUFFIX,clau.de,🤖 AI
-- DOMAIN-SUFFIX,claude.com,🤖 AI
-- DOMAIN-SUFFIX,claudeusercontent.com,🤖 AI
-- DOMAIN-SUFFIX,claudemcpclient.com,🤖 AI
-- DOMAIN-SUFFIX,claudemcpcontent.com,🤖 AI
 - DOMAIN-SUFFIX,perplexity.ai,🤖 AI
 - DOMAIN-SUFFIX,poe.com,🤖 AI
 - DOMAIN-SUFFIX,gemini.google.com,🤖 AI

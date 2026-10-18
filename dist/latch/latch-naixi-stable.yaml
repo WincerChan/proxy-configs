@@ -110,6 +110,13 @@ rule-providers:
     interval: 86400
     path: rules/geolocation_not_cn.yaml
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.yaml
+  claude_domain:
+    type: http
+    behavior: domain
+    format: yaml
+    interval: 86400
+    path: rules/claude_domain.yaml
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.yaml
   ai_domain:
     type: http
     behavior: domain
@@ -268,6 +275,29 @@ policy-groups:
   - private_domain
   - private_ip
   options: no-resolve
+- name: 🧠 Claude
+  target: land-jp
+  rule-sets:
+  - claude_domain
+  conditions:
+  - DOMAIN-SUFFIX,anthropic.com
+  - DOMAIN-SUFFIX,claude.ai
+  - DOMAIN-SUFFIX,clau.de
+  - DOMAIN-SUFFIX,claude.com
+  - DOMAIN-SUFFIX,claude.dev
+  - DOMAIN-SUFFIX,claudeusercontent.com
+  - DOMAIN-SUFFIX,claudemcpclient.com
+  - DOMAIN-SUFFIX,claudemcpcontent.com
+- name: ⌨️ CPA
+  target: 🇯🇵 日本自动
+  rule-sets: []
+  conditions:
+  - DOMAIN,cpa.itswincer.net
+- name: ⛓️ DDDD
+  target: 🇯🇵 日本自动
+  rule-sets: []
+  conditions:
+  - DOMAIN,ddddpool.uk
 - name: 🐕 Hound
   target: 🇯🇵 日本自动
   rule-sets: []
@@ -284,13 +314,6 @@ policy-groups:
   - DOMAIN-SUFFIX,openai.com
   - DOMAIN-SUFFIX,oaistatic.com
   - DOMAIN-SUFFIX,oaiusercontent.com
-  - DOMAIN-SUFFIX,anthropic.com
-  - DOMAIN-SUFFIX,claude.ai
-  - DOMAIN-SUFFIX,clau.de
-  - DOMAIN-SUFFIX,claude.com
-  - DOMAIN-SUFFIX,claudeusercontent.com
-  - DOMAIN-SUFFIX,claudemcpclient.com
-  - DOMAIN-SUFFIX,claudemcpcontent.com
   - DOMAIN-SUFFIX,perplexity.ai
   - DOMAIN-SUFFIX,poe.com
   - DOMAIN-SUFFIX,gemini.google.com

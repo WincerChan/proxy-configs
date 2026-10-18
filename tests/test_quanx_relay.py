@@ -54,16 +54,18 @@ class QuanXRelayTests(unittest.TestCase):
                 self.assertEqual(ai_policy, "static = 🤖 AI, land-jp")
                 rules = read("70-filter-local.conf").split("[filter_local]", 1)[1]
                 rules = rules.split("\n[", 1)[0].splitlines()
-                ai_rules = [line for line in rules if ", 🤖 AI" in line]
-                self.assertGreater(len(ai_rules), 0)
-                self.assertTrue(all(line.endswith(", 🤖 AI, via-interface=%TUN%")
-                                    for line in ai_rules))
+                for policy in ["🤖 AI", "🧠 Claude"]:
+                    ai_rules = [line for line in rules if f", {policy}," in line]
+                    self.assertGreater(len(ai_rules), 0)
+                    self.assertTrue(all(line.endswith(f", {policy}, via-interface=%TUN%")
+                                        for line in ai_rules))
                 self.assertFalse(any("via-interface" in line for line in rules
-                                     if ", 🤖 AI" not in line))
-                remote = next(line for line in read("50-filter-remote.conf").splitlines()
-                              if "force-policy=🤖 AI" in line)
-                self.assertIn("category-ai-!cn.list#type=domain-set&via=%TUN%", remote)
-                self.assertIn("opt-parser=true", remote)
+                                     if ", 🤖 AI," not in line and ", 🧠 Claude," not in line))
+                for policy, name in [("🤖 AI", "category-ai-!cn"), ("🧠 Claude", "anthropic")]:
+                    remote = next(line for line in read("50-filter-remote.conf").splitlines()
+                                  if f"force-policy={policy}," in line)
+                    self.assertIn(f"{name}.list#type=domain-set&via=%TUN%", remote)
+                    self.assertIn("opt-parser=true", remote)
                 self.assertIn("resource_parser_url = https://raw.githubusercontent.com/"
                               "KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js",
                               read("00-general.conf"))

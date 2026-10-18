@@ -124,9 +124,9 @@ class LatchConfigTests(unittest.TestCase):
         self.assertEqual(['telegram_domain','telegram_ip'], policies['✈️ Telegram']['rule-sets'])
         self.assertEqual(['ai_domain'], policies['🤖 AI']['rule-sets'])
         self.assertEqual(20, len(policies['💰 Crypto']['conditions']))
-        self.assertEqual(27, len(self.document['policy-groups'])+1)
+        self.assertEqual(30, len(self.document['policy-groups'])+1)
         self.assertNotIn('rules', self.document)
-        self.assertEqual(27, len(self.document['rule-providers']))
+        self.assertEqual(28, len(self.document['rule-providers']))
         self.assertFalse(any(p['type'] == 'inline' for p in self.document['rule-providers'].values()))
         self.assertNotEqual(policies['📦 Steam 下载CDN']['name'], policies['🛒 Steam 商店支付']['name'])
 

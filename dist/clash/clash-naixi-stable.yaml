@@ -76,10 +76,61 @@ proxy-groups:
   interval: 300
   timeout: 5000
   lazy: false
-- name: 🤖 AI
+- name: 🧠 Claude
   type: select
   proxies:
   - land-jp
+  - 🇯🇵 日本自动
+  - 🧭 节点选择
+  - 🇺🇸 美国自动
+  - 🇸🇬 新加坡自动
+  - 🇹🇼 台湾自动
+  - 🇭🇰 香港自动
+  - 🇰🇷 韩国自动
+  - 🇬🇧 英国自动
+  - 🇪🇺 欧洲自动
+  - 🇨🇦 加拿大自动
+  - 🇦🇺 澳洲自动
+  - ♻️ 自动低延迟
+  - 🛟 故障切换
+  - 🚀 代理
+  - DIRECT
+- name: ⌨️ CPA
+  type: select
+  proxies:
+  - 🇯🇵 日本自动
+  - 🧭 节点选择
+  - 🇺🇸 美国自动
+  - 🇸🇬 新加坡自动
+  - 🇹🇼 台湾自动
+  - 🇭🇰 香港自动
+  - 🇰🇷 韩国自动
+  - 🇬🇧 英国自动
+  - 🇪🇺 欧洲自动
+  - 🇨🇦 加拿大自动
+  - 🇦🇺 澳洲自动
+  - ♻️ 自动低延迟
+  - 🛟 故障切换
+  - 🚀 代理
+  - DIRECT
+- name: ⛓️ DDDD
+  type: select
+  proxies:
+  - 🇯🇵 日本自动
+  - 🧭 节点选择
+  - 🇺🇸 美国自动
+  - 🇸🇬 新加坡自动
+  - 🇹🇼 台湾自动
+  - 🇭🇰 香港自动
+  - 🇰🇷 韩国自动
+  - 🇬🇧 英国自动
+  - 🇪🇺 欧洲自动
+  - 🇨🇦 加拿大自动
+  - 🇦🇺 澳洲自动
+  - ♻️ 自动低延迟
+  - 🛟 故障切换
+  - 🚀 代理
+  - DIRECT
 - name: 🐕 Hound
   type: select
   proxies:
@@ -98,6 +149,10 @@ proxy-groups:
   - 🛟 故障切换
   - 🚀 代理
   - DIRECT
+- name: 🤖 AI
+  type: select
+  proxies:
+  - land-jp
 - name: ✈️ Telegram
   type: select
   proxies:
@@ -513,6 +568,14 @@ rule-providers:
     path: ./rules/geolocation_not_cn.mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs
     proxy: 🚀 代理
+  claude_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: ./rules/claude_domain.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.mrs
+    proxy: 🚀 代理
   ai_domain:
     type: http
     behavior: domain
@@ -685,6 +748,17 @@ rules:
 - RULE-SET,reject_domain,REJECT
 - RULE-SET,private_domain,DIRECT
 - RULE-SET,private_ip,DIRECT,no-resolve
+- RULE-SET,claude_domain,🧠 Claude
+- DOMAIN-SUFFIX,anthropic.com,🧠 Claude
+- DOMAIN-SUFFIX,claude.ai,🧠 Claude
+- DOMAIN-SUFFIX,clau.de,🧠 Claude
+- DOMAIN-SUFFIX,claude.com,🧠 Claude
+- DOMAIN-SUFFIX,claude.dev,🧠 Claude
+- DOMAIN-SUFFIX,claudeusercontent.com,🧠 Claude
+- DOMAIN-SUFFIX,claudemcpclient.com,🧠 Claude
+- DOMAIN-SUFFIX,claudemcpcontent.com,🧠 Claude
+- DOMAIN,cpa.itswincer.net,⌨️ CPA
+- DOMAIN,ddddpool.uk,⛓️ DDDD
 - DOMAIN,hound-jp.itswincer.net,🐕 Hound
 - DOMAIN,hound-robin-jp.itswincer.net,🐕 Hound
 - DOMAIN,arc-jp.hound.itswincer.net,🐕 Hound
@@ -693,13 +767,6 @@ rules:
 - DOMAIN-SUFFIX,openai.com,🤖 AI
 - DOMAIN-SUFFIX,oaistatic.com,🤖 AI
 - DOMAIN-SUFFIX,oaiusercontent.com,🤖 AI
-- DOMAIN-SUFFIX,anthropic.com,🤖 AI
-- DOMAIN-SUFFIX,claude.ai,🤖 AI
-- DOMAIN-SUFFIX,clau.de,🤖 AI
-- DOMAIN-SUFFIX,claude.com,🤖 AI
-- DOMAIN-SUFFIX,claudeusercontent.com,🤖 AI
-- DOMAIN-SUFFIX,claudemcpclient.com,🤖 AI
-- DOMAIN-SUFFIX,claudemcpcontent.com,🤖 AI
 - DOMAIN-SUFFIX,perplexity.ai,🤖 AI
 - DOMAIN-SUFFIX,poe.com,🤖 AI
 - DOMAIN-SUFFIX,gemini.google.com,🤖 AI

@@ -4,7 +4,7 @@
 
 ## 策略组与规则集结构
 
-生成器输出有序 `policy-groups`，每个策略组通过 `rule-sets` 引用多个规则集；`fallback` 单列兜底出口。当前产物为 26 个具名策略组加兜底、27 个远程规则集，10 个策略组拥有直接条件。Telegram 下引用域名 / IP 名单，AI 引用远程名单并保存本地补充条件；Crypto 的 20 条条件直接放在该策略组的 `conditions` 中。
+生成器输出有序 `policy-groups`，每个策略组通过 `rule-sets` 引用多个规则集；`fallback` 单列兜底出口。当前产物为 29 个具名策略组加兜底、28 个远程规则集，13 个策略组拥有直接条件。Telegram 下引用域名 / IP 名单，AI 和 🧠 Claude 分别引用远程名单并保存本地补充条件；Crypto 的 20 条条件直接放在该策略组的 `conditions` 中。
 
 ```yaml
 policy-groups:
@@ -34,6 +34,8 @@ Latch 的节点组是「节点名称匹配 + 手动成员」，不能嵌套另�
 例如将 Telegram 默认出口改成日本自动：`"policyTargets": {"✈️ Telegram": "🇯🇵 日本自动"}`。不支持的候选和递归策略循环会让构建失败。源模板的组测速 tolerance、timeout、lazy 等不导入；Latch 使用自身的节点组测速设置。规则集的 `proxy: 🚀 代理` 不导入，因为 Latch 规则集没有逐项下载代理字段；现有内核规则集下载使用直连，不能宣称与 Mihomo 的下载出口相同。
 
 `🤖 AI` 只保留一个分流策略组，出口直接指向 `land-jp`，不再生成同名节点组。Latch 通过 `excludeNodeGroups` 排除源模板中的 `♾️ 中转`，复用 `🇯🇵 日本自动` 作为默认中转出口；在客户端也可改选其他节点或节点组，只要不形成循环。中转出口随「日本自动」组的自动选择变化。
+
+`🧠 Claude` 独立使用 MetaCubeX `anthropic.yaml` 和本地域名补充，排在综合 AI 策略之前，默认出口同为 `land-jp`；可在客户端或 `policyTargets` 中单独改选出口，不影响 AI。`⌨️ CPA` 和 `⛓️ DDDD` 分别使用精确条件 `DOMAIN,cpa.itswincer.net`、`DOMAIN,ddddpool.uk`，默认出口为日本自动，不包含子域名。三个策略都保留独立名称和出口。
 
 导入文件只携带 `land-jp → 🇯🇵 日本自动` 的链式关系，不携带密码；「导入策略组」入口忽略这个关系，需要在客户端单独设置。客户端应先导入真实节点并设置经由；缺少落地或中转节点时应拦截。「日本自动」匹配表达式排除 `land-`、Premium 与流量信息节点。
 

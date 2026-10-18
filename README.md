@@ -14,6 +14,8 @@
 - 只保留一个手动节点选择组
 - 地区节点全部使用自动切换
 - AI / Telegram / Crypto / Netflix 等作为终端分流组
+- 🧠 Claude 独立于 AI，默认走 `land-jp`，可单独选择地区或手动节点；其余 AI 服务保留原 AI 策略
+- ⌨️ CPA / ⛓️ DDDD 分别精确匹配 `cpa.itswincer.net` / `ddddpool.uk`，默认走日本自动，可独立切换出口
 - Crypto 默认保留手动节点选择，避免交易场景频繁换 IP
 - Premium 节点默认排除
 - 流量信息节点从节点选择和自动切换组中排除
@@ -21,6 +23,9 @@
 ## 测试清单
 
 - chatgpt.com → AI
+- platform.claude.com / api.anthropic.com → 🧠 Claude
+- cpa.itswincer.net → ⌨️ CPA
+- ddddpool.uk → ⛓️ DDDD
 - telegram.org → Telegram
 - youtube.com → YouTube
 - github.com → GitHub
