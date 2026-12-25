@@ -265,11 +265,11 @@ rule-providers:
     path: rules/facebook_domain.yaml
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/facebook.yaml
 policy-groups:
-- name: 拦截
+- name: 🚫 拦截
   target: REJECT
   rule-sets:
   - reject_domain
-- name: 直连
+- name: ➡️ 直连
   target: DIRECT
   rule-sets:
   - private_domain

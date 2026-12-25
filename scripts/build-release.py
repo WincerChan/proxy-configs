@@ -110,7 +110,7 @@ def latch_policy_groups(source_rules: list[str], resolved_rules: list[str], prov
             finish()
             local_payload = []
             remote_options = set()
-            base = {'DIRECT': '直连', 'REJECT': '拦截'}.get(source_target, source_target)
+            base = {'DIRECT': '➡️ 直连', 'REJECT': '🚫 拦截'}.get(source_target, source_target)
             name = base
             suffix = 2
             while name in names:

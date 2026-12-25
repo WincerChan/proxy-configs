@@ -104,7 +104,9 @@ class LatchConfigTests(unittest.TestCase):
         runs = [(name, list(lines)) for name, lines in itertools.groupby(source_rules[:-1], lambda line: line.split(',')[2])]
         self.assertEqual(len(runs), len(self.document['policy-groups']))
         for (name, lines), policy in zip(runs, self.document['policy-groups']):
-            self.assertEqual({'DIRECT':'直连','REJECT':'拦截'}.get(name,name), policy['name'])
+            self.assertEqual({'DIRECT': '➡️ 直连', 'REJECT': '🚫 拦截'}.get(name, name), policy['name'])
+            if name in {'DIRECT', 'REJECT'}:
+                self.assertEqual(name, policy['target'])
             actual = list(policy.get('conditions', []))
             for ref in policy['rule-sets']:
                 provider = self.document['rule-providers'][ref]
